@@ -1,0 +1,84 @@
+{
+    "layer": "top",
+    "position": "top",
+    "fixed-center": true,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 8,
+
+    "modules-left": [
+        "clock#time",
+        "clock#date"
+    ],
+    "modules-center": [
+        "hyprland/window"
+    ],
+    "modules-right": [
+        "tray",
+        "pulseaudio",
+        "memory",
+        "temperature",
+        "cpu",
+        "custom/power"
+    ],
+
+    // Left Modules
+    "clock#time": {
+        "format": "{:%H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+    "clock#date": {
+        "format": "<span font='14' rise='-1000'>\uf073</span>  {:%d %b}",
+        "tooltip": false
+    },
+
+    // Center Module
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 45,
+        "separate-outputs": true
+    },
+
+    // Right Modules
+    "tray": {
+        "icon-size": 15,
+        "spacing": 8
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "<span font='14' rise='-1000'>\uf6a9</span> 0%",
+        "format-icons": {
+            "headphone": "<span font='14' rise='-1000'>\uf025</span>",
+            "default": [
+                "<span font='14' rise='-1000'>\uf026</span>",
+                "<span font='14' rise='-1000'>\uf027</span>",
+                "<span font='14' rise='-1000'>\uf028</span>"
+            ]
+        },
+        "on-click": "pavucontrol"
+    },
+    "memory": {
+        "format": "\uf538 {percentage}%",
+        "tooltip-format": "{used:0.1f}G / {total:0.1f}G"
+    },
+    "temperature": {
+        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+        "input-filename": "temp1_input",
+        "interval": 2,
+        "critical-threshold": 85,
+        "format": "<span font='14' rise='-1000'>\uf2c9</span> {temperatureC}°C",
+        "tooltip": false
+    },
+    "cpu": {
+        "interval": 2,
+        "format": "<span font='14' rise='-1000'>\uf4bc</span> {avg_frequency}GHz",
+        "tooltip": false
+    },
+    "custom/power": {
+        "format": "\uf011",
+        "on-click": "wlogout",
+        "tooltip": false
+    }
+}
+
